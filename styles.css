@@ -1,0 +1,296 @@
+/* This makes all elements have no extra space around them by default */
+* {
+    margin: 0; /* Removes space outside elements */
+    padding: 0; /* Removes space inside elements */
+    box-sizing: border-box; /* Makes sizing easier to understand */
+}
+
+/* These are styles for the main page body */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Sets the text style */
+    height: 100vh; /* Makes the page fill the whole screen height */
+    overflow: hidden; /* Hides scrollbars */
+}
+
+/* This creates a flexible container that holds the sidebar and main content */
+.container {
+    display: flex; /* Makes items sit side by side */
+    height: 100vh; /* Fills the whole screen height */
+}
+
+/* Sidebar Styles - This is the menu on the left side (always visible) */
+.sidebar {
+    width: 280px; /* Makes the sidebar 280 pixels wide */
+    background: linear-gradient(135deg, #f5e6d3 0%, #e8d4b0 100%); /* Creates a nice tan gradient background */
+    padding: 20px; /* Adds 20 pixels of space inside the sidebar */
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1); /* Adds a soft shadow to make it look 3D */
+    position: relative; /* Helps with positioning */
+    z-index: 1000; /* Makes sure the sidebar stays on top of other elements */
+}
+
+
+/* This styles the top part of the sidebar */
+.sidebar-header {
+    display: flex; /* Makes items sit side by side */
+    justify-content: flex-start; /* Aligns items to the left */
+    margin-bottom: 40px; /* Adds 40 pixels of space below */
+}
+
+
+/* This creates the navigation menu area inside the sidebar */
+.sidebar-nav {
+    display: flex; /* Makes items sit side by side */
+    flex-direction: column; /* Stacks items vertically */
+    gap: 15px; /* Adds 15 pixels of space between buttons */
+}
+
+/* These are the navigation buttons/links in the sidebar */
+.nav-btn {
+    background: white; /* Makes background white */
+    border: none; /* Removes border */
+    padding: 15px 25px; /* Adds space inside the button */
+    border-radius: 25px; /* Makes the button round */
+    font-size: 16px; /* Makes text 16 pixels tall */
+    font-weight: 500; /* Makes text slightly bold */
+    cursor: pointer; /* Changes mouse to hand when hovering */
+    transition: all 0.3s ease; /* Makes changes happen smoothly */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Adds a soft shadow */
+    text-align: left; /* Aligns text to the left */
+    text-decoration: none; /* Removes underline from links */
+    color: #333; /* Makes text dark gray */
+    display: block; /* Makes the link fill the entire space */
+}
+
+/* Makes navigation buttons look different when you hover over them */
+.nav-btn:hover {
+    background: #f0f0f0; /* Changes background to light gray */
+    transform: translateY(-2px); /* Moves the button up 2 pixels */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Makes the shadow bigger */
+}
+
+/* This is how the active navigation button looks (the one you're currently on) */
+.nav-btn.active {
+    background: #ff8c00; /* Makes background orange */
+    color: white; /* Makes text white */
+}
+
+/* Main Content Styles - This is the big area on the right side */
+.main-content {
+    flex: 1; /* Takes up all remaining space */
+    background: linear-gradient(135deg, #ffd93d 0%, #ffb347 50%, #ff9224 100%); /* Creates a yellow-orange gradient background */
+    padding: 40px; /* Adds 40 pixels of space inside */
+    overflow-y: auto; /* Adds a scrollbar if content is too tall */
+}
+
+
+/* This styles the header at the top of the main content */
+.main-header {
+    text-align: center; /* Centers the text */
+    margin-bottom: 40px; /* Adds 40 pixels of space below */
+}
+
+/* This styles the main title in the header */
+.main-header h1 {
+    font-size: 3rem; /* Makes the text very big */
+    color: #333; /* Makes text dark gray */
+    font-weight: bold; /* Makes text bold */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); /* Adds a soft shadow to the text */
+}
+
+/* This creates a grid layout for the cards */
+.cards-container {
+    display: grid; /* Creates a grid layout */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Automatically creates columns that are at least 250px wide */
+    gap: 25px; /* Adds 25 pixels of space between cards */
+    max-width: 1200px; /* Limits the maximum width */
+    margin: 0 auto; /* Centers the grid on the page */
+}
+
+/* These are the individual cards that hold content - now using links */
+.card {
+    background: rgba(255, 255, 255, 0.9); /* Makes background mostly white but slightly transparent */
+    border: 3px solid #ff8c00; /* Adds an orange border */
+    border-radius: 20px; /* Makes the corners round */
+    padding: 25px; /* Adds 25 pixels of space inside */
+    text-align: center; /* Centers text inside the card */
+    transition: all 0.3s ease; /* Makes changes happen smoothly */
+    cursor: pointer; /* Changes mouse to hand when hovering */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Adds a soft shadow */
+    text-decoration: none; /* Removes underline from links */
+    color: inherit; /* Uses the default text color */
+    display: block; /* Makes the link fill the entire card */
+}
+
+/* Makes cards look different when you hover over them */
+.card:hover {
+    transform: translateY(-5px); /* Moves the card up 5 pixels */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); /* Makes the shadow bigger and darker */
+    background: rgba(255, 255, 255, 1); /* Makes background completely white */
+}
+
+/* This styles the headings inside the cards */
+.card h3 {
+    font-size: 1.3rem; /* Makes text bigger than normal */
+    color: #333; /* Makes text dark gray */
+    margin-bottom: 10px; /* Adds 10 pixels of space below */
+    font-weight: 600; /* Makes text semi-bold */
+    text-decoration: none; /* Removes underline from links */
+}
+
+/* This styles the paragraphs inside the cards */
+.card p {
+    font-size: 0.9rem; /* Makes text slightly smaller than normal */
+    color: #666; /* Makes text medium gray */
+    margin-bottom: 0; /* Removes space below the paragraph */
+    text-decoration: none; /* Removes underline from links */
+}
+
+/* This styles the back button on topic pages */
+.back-btn {
+    background: #ff8c00; /* Makes background orange */
+    color: white; /* Makes text white */
+    border: none; /* Removes border */
+    padding: 10px 20px; /* Adds space inside the button */
+    border-radius: 20px; /* Makes the button round */
+    font-size: 14px; /* Makes text 14 pixels tall */
+    font-weight: 500; /* Makes text slightly bold */
+    cursor: pointer; /* Changes mouse to hand when hovering */
+    transition: all 0.3s ease; /* Makes changes happen smoothly */
+    text-decoration: none; /* Removes underline from links */
+    display: inline-block; /* Makes the link behave like a button */
+    margin-bottom: 20px; /* Adds space below the button */
+}
+
+/* Makes the back button look different when you hover over it */
+.back-btn:hover {
+    background: #e67e00; /* Makes background darker orange */
+    transform: translateY(-2px); /* Moves the button up 2 pixels */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Makes the shadow bigger */
+}
+
+/* This styles the header for topic pages */
+.topic-header {
+    display: flex; /* Makes items sit side by side */
+    align-items: center; /* Centers items vertically */
+    margin-bottom: 30px; /* Adds 30 pixels of space below */
+}
+
+/* This styles the container for topic content */
+.topic-container {
+    max-width: 800px; /* Limits the maximum width */
+    margin: 0 auto; /* Centers the container on the page */
+}
+
+/* This styles each section in the topic page */
+.topic-section {
+    background: rgba(255, 255, 255, 0.9); /* Makes background mostly white but slightly transparent */
+    border: 3px solid #ff8c00; /* Adds an orange border */
+    border-radius: 20px; /* Makes the corners round */
+    padding: 30px; /* Adds 30 pixels of space inside */
+    margin-bottom: 25px; /* Adds 25 pixels of space below each section */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Adds a soft shadow */
+}
+
+/* This styles the example boxes */
+.example-box {
+    background: rgba(255, 140, 0, 0.1); /* Makes background light orange */
+    border-left: 4px solid #ff8c00; /* Adds a thick orange line on the left */
+    padding: 20px; /* Adds 20 pixels of space inside */
+    margin-top: 15px; /* Adds 15 pixels of space above */
+    border-radius: 10px; /* Makes the corners slightly round */
+}
+
+/* This styles the headings in the example boxes */
+.example-box h3 {
+    color: #ff8c00; /* Makes text orange */
+    margin-bottom: 10px; /* Adds 10 pixels of space below */
+    font-weight: 600; /* Makes text semi-bold */
+}
+
+/* This styles the paragraphs in the example boxes */
+.example-box p {
+    margin-bottom: 8px; /* Adds 8 pixels of space below */
+    line-height: 1.5; /* Adds space between lines of text */
+}
+
+/* This styles the headings in the topic sections */
+.topic-section h2 {
+    font-size: 1.5rem; /* Makes text bigger than normal */
+    color: #333; /* Makes text dark gray */
+    margin-bottom: 15px; /* Adds 15 pixels of space below */
+    font-weight: 600; /* Makes text semi-bold */
+}
+
+/* This styles each section in the about page */
+.about-section {
+    margin-bottom: 30px; /* Adds 30 pixels of space below each section */
+}
+
+/* This removes the space below the last section so it doesn't have extra space at the bottom */
+.about-section:last-child {
+    margin-bottom: 0; /* Removes space below */
+}
+
+/* This styles the headings in the about sections */
+.about-section h2 {
+    font-size: 1.5rem; /* Makes text bigger than normal */
+    color: #333; /* Makes text dark gray */
+    margin-bottom: 15px; /* Adds 15 pixels of space below */
+    font-weight: 600; /* Makes text semi-bold */
+}
+
+/* This styles the paragraphs in the about sections */
+.about-section p {
+    font-size: 1.1rem; /* Makes text slightly bigger than normal */
+    color: #444; /* Makes text medium-dark gray */
+    line-height: 1.6; /* Adds space between lines of text */
+    margin: 0; /* Removes any extra space around the paragraph */
+}
+
+/* Mobile Responsive - This makes the website look good on phones and tablets */
+@media (max-width: 768px) {
+    /* These styles apply when the screen is 768 pixels wide or less */
+    .sidebar {
+        width: 100%; /* Makes sidebar take full width on mobile */
+        height: auto; /* Makes sidebar height fit content */
+        position: static; /* Keeps sidebar in normal document flow */
+        z-index: 1; /* Normal stacking order */
+    }
+    
+    .container {
+        flex-direction: column; /* Stacks sidebar and main content vertically */
+    }
+    
+    .main-content {
+        padding: 20px; /* Reduces the space inside to 20 pixels */
+    }
+    
+    .main-header h1 {
+        font-size: 2rem; /* Makes the title smaller for mobile */
+    }
+    
+    .cards-container {
+        grid-template-columns: 1fr; /* Makes cards stack in one column */
+        gap: 15px; /* Reduces space between cards to 15 pixels */
+    }
+    
+    .card {
+        padding: 20px; /* Reduces space inside cards */
+    }
+}
+
+/* Extra small screens - This makes the website look good on very small phones */
+@media (max-width: 480px) {
+    /* These styles apply when the screen is 480 pixels wide or less */
+    .main-header h1 {
+        font-size: 1.5rem; /* Makes the title even smaller */
+    }
+    
+    .card h3 {
+        font-size: 1.1rem; /* Makes card headings smaller */
+    }
+    
+    .card p {
+        font-size: 0.8rem; /* Makes card text even smaller */
+    }
+}
